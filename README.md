@@ -11,17 +11,17 @@ grants, courses, supervisions); research themes and projects; the pages and
 their schema.org JSON-LD.
 
 The bundle holds no talk and no service: a scholar's talks are
-[omnibase/agenda](https://github.com/glitchr-omnisense/omnibase-agenda) `Event`s
+[omnipack/agenda](https://github.com/glitchr-omnisense/omnipack-agenda) `Event`s
 (`agenda.jsonld_type: EducationEvent`), their services
-[omnibase/consulting](https://github.com/glitchr-omnisense/omnibase-consulting)
+[omnipack/consulting](https://github.com/glitchr-omnisense/omnipack-consulting)
 `Offering`s.
 
 ```bash
-composer require omnibase/scholar omnisense/omnischolar omnischolar/openalex omnischolar/hal omnischolar/crossref
+composer require omnipack/scholar omnisense/omnischolar omnischolar/openalex omnischolar/hal omnischolar/crossref
 ```
 
 Stable releases follow semantic versioning: this installs the latest 2.x, with omnisense/omnibase 7.0 or later
-on Symfony (omnibridge/symfony) and Doctrine ORM (DoctrineBundle), omnibase/admin for the back office. No `minimum-stability` setting is needed.
+on Symfony (omnibridge/symfony) and Doctrine ORM (DoctrineBundle), omnipack/admin for the back office. No `minimum-stability` setting is needed.
 
 Under Symfony, register the bundles and the pages, then create the tables:
 

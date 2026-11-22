@@ -6,7 +6,7 @@ order: 10
 # Installation and configuration
 
 ```bash
-composer require omnibase/scholar omnisense/omnischolar omnischolar/openalex omnischolar/hal omnischolar/crossref omnischolar/orcid
+composer require omnipack/scholar omnisense/omnischolar omnischolar/openalex omnischolar/hal omnischolar/crossref omnischolar/orcid
 ```
 
 ```php
@@ -93,12 +93,12 @@ No Symfony Scheduler: the sites' cron container runs it.
 
 - PHP 8.2 or later;
 - doctrine/orm 2.15 or 3;
-- omnisense/omnibase 7.0 or later, omnibridge/symfony 3.0 or later, omnibase/admin 2.x;
+- omnisense/omnibase 7.0 or later, omnibridge/symfony 3.0 or later, omnipack/admin 2.x;
 - omnisense/omnischolar 1.x, and the sources the site reads (suggested:
   omnischolar/openalex, omnischolar/hal, omnischolar/crossref,
   omnischolar/orcid, omnischolar/openlibrary);
 - Symfony 6.4, 7 or 8 (config, console, dependency-injection, http-kernel,
   string).
 
-Suggested as well: omnibase/agenda, for a scholar's talks and lectures as
+Suggested as well: omnipack/agenda, for a scholar's talks and lectures as
 agenda events.

@@ -1,9 +1,9 @@
 ---
-title: "The back office (omnibase/admin)"
+title: "The back office (omnipack/admin)"
 order: 36
 ---
 
-# The back office (omnibase/admin)
+# The back office (omnipack/admin)
 
 CRUD screens, under `/admin/scholars/...`:
 
@@ -18,12 +18,12 @@ CRUD screens, under `/admin/scholars/...`:
 
 These screens are the site's administrator's (`ROLE_ADMIN`: the researcher
 whose site it is), not the super-admin's only - each controller carries
-omnibase/admin's `#[OpenToAdmins]`: creating, editing and deleting, and the
+omnipack/admin's `#[OpenToAdmins]`: creating, editing and deleting, and the
 screens' own buttons (`approve`, `reject` on a publication, `sync` on the
 scholar). An application's CRUD extending one of them is opened too, and may
 close an action again in its `configureActions()`
 (`->setPermission(Action::DELETE, 'ROLE_SUPERADMIN')`). The attribute is
-omnibase/admin's from 7474f85.
+omnipack/admin's from 7474f85.
 
 ```php
 // DashboardController
@@ -35,7 +35,7 @@ yield MenuItem::linkToCrud(\Base\Scholar\Entity\Cv\Position::class, 'CV · Poste
 
 The widget's buttons post to `admin_crud_scholars_publications_approve` and
 `_reject` with the `admin-action-approve` / `admin-action-reject` tokens
-(omnibase/admin's `#[AdminAction]`), and come back to where they were.
+(omnipack/admin's `#[AdminAction]`), and come back to where they were.
 
 A publication's status, a theme's kind and a supervision's level are PHP
 enums (`PublicationStatus`, `ThemeKind`, `SupervisionLevel`), mapped with

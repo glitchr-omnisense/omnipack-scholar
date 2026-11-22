@@ -1,6 +1,6 @@
-# omnibase/scholar
+# omnipack/scholar
 
-omnibase/scholar is a researcher's site on omnibase: the publications read
+omnipack/scholar is a researcher's site on omnibase: the publications read
 from the open sources and validated by the researcher, the books, the CV,
 the teaching, the research themes and projects, with their structured data
 and citation exports. Its namespace is `Base\Scholar\`; it reads the sources

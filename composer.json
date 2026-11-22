@@ -1,10 +1,24 @@
 {
-    "name": "omnibase/scholar",
+    "name": "omnipack/scholar",
     "description": "Scholar for omnibase: a researcher's site - publications read from OpenAlex, HAL, Crossref and the other omnisense/omnischolar sources, validated before they show, with manual overrides that survive each sync; the CV (positions, degrees, awards, grants, courses, supervisions), research themes and projects; publication, book, CV and teaching pages, BibTeX / RIS exports, schema.org JSON-LD.",
     "type": "symfony-bundle",
     "license": "MIT",
-    "keywords": ["omnibase", "scholar", "publications", "cv", "bibtex", "openalex", "hal", "omnischolar"],
-    "authors": [{"name": "Marco Meyer", "email": "marco.meyer@glitchr.io"}],
+    "keywords": [
+        "omnibase",
+        "scholar",
+        "publications",
+        "cv",
+        "bibtex",
+        "openalex",
+        "hal",
+        "omnischolar"
+    ],
+    "authors": [
+        {
+            "name": "Marco Meyer",
+            "email": "marco.meyer@glitchr.io"
+        }
+    ],
     "require": {
         "php": "^8.2",
         "doctrine/orm": "^2.15|^3.0",
@@ -12,7 +26,7 @@
         "symfony/doctrine-bridge": "^6.4|^7.0|^8.0",
         "omnibridge/symfony": "^3.0",
         "omnisense/omnibase": "^7.0",
-        "omnibase/admin": "^2.0",
+        "omnipack/admin": "^2.0",
         "omnisense/omnischolar": "^1.0",
         "symfony/config": "^6.4|^7.0|^8.0",
         "symfony/console": "^6.4|^7.0|^8.0",
@@ -23,19 +37,26 @@
     "require-dev": {
         "phpunit/phpunit": "^10.5|^11.0|^12.0"
     },
+    "replace": {
+        "omnibase/scholar": "self.version"
+    },
     "suggest": {
         "omnischolar/openalex": "Profiles, works, citations, h-index",
         "omnischolar/hal": "French open archive: deposits and full texts",
         "omnischolar/crossref": "Reference metadata by DOI",
         "omnischolar/orcid": "The CV: positions, degrees, distinctions",
         "omnischolar/openlibrary": "Books, editions, covers",
-        "omnibase/agenda": "Talks and lectures: a scholar's interventions are agenda Events"
+        "omnipack/agenda": "Talks and lectures: a scholar's interventions are agenda Events"
     },
     "autoload": {
-        "psr-4": {"Base\\Scholar\\": "./src"}
+        "psr-4": {
+            "Base\\Scholar\\": "./src"
+        }
     },
     "autoload-dev": {
-        "psr-4": {"Base\\Scholar\\Tests\\": "./tests"}
+        "psr-4": {
+            "Base\\Scholar\\Tests\\": "./tests"
+        }
     },
     "extra": {
         "branch-alias": {
