@@ -63,6 +63,12 @@ bin/console doctrine:migrations:diff && bin/console doctrine:migrations:migrate
 bin/console assets:install          # public/css/scholar.css
 ```
 
+The persistence is the site's choice (3.0): the bundle requires no Doctrine package. With
+`omnibridge/doctrine` (the site requires `doctrine/orm` and `doctrine/doctrine-bundle` itself), the tables come from a
+migration, as above; with `omnibridge/eloquent`, from the entities' description - `bin/console omnibridge:schema:create`
+on an empty database, `bin/console omnibridge:schema:update --force` after an upgrade. The entities are found by
+themselves on either.
+
 ## The scholar
 
 In the back office (*Identity and sources*), or in the fixtures:
@@ -92,8 +98,8 @@ No Symfony Scheduler: the sites' cron container runs it.
 ## Requirements
 
 - PHP 8.2 or later;
-- doctrine/orm 2.15 or 3;
-- omnisense/omnibase 7.0 or later, omnibridge/symfony 3.0 or later, omnipack/admin 2.x;
+- omnisense/omnibase 7.2 or later, omnibridge/symfony 3.2 or later, omnipack/admin 2.x;
+- a persistence: omnibridge/doctrine (with doctrine/orm and doctrine/doctrine-bundle) or omnibridge/eloquent;
 - omnisense/omnischolar 1.x, and the sources the site reads (suggested:
   omnischolar/openalex, omnischolar/hal, omnischolar/crossref,
   omnischolar/orcid, omnischolar/openlibrary);

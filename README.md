@@ -21,7 +21,7 @@ composer require omnipack/scholar omnisense/omnischolar omnischolar/openalex omn
 ```
 
 Stable releases follow semantic versioning: this installs the latest 2.x, with omnisense/omnibase 7.0 or later
-on Symfony (omnibridge/symfony) and Doctrine ORM (DoctrineBundle), omnipack/admin for the back office. No `minimum-stability` setting is needed.
+on Symfony (omnibridge/symfony) and the site's persistence (omnibridge/doctrine or omnibridge/eloquent), omnipack/admin for the back office. No `minimum-stability` setting is needed.
 
 Under Symfony, register the bundles and the pages, then create the tables:
 
