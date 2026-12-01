@@ -2,7 +2,6 @@
 
 namespace Base\Scholar\Controller\Admin\Crud\Scholar;
 
-use Base\Admin\Attribute\AdminAction;
 use Base\Admin\Attribute\OpenToAdmins;
 use Base\Admin\Config\Action;
 use Base\Admin\Config\Actions;
@@ -21,8 +20,6 @@ use Base\Field\TextField;
 use Base\Scholar\Entity\Publication;
 use Base\Scholar\Repository\ScholarRepository;
 use Omnischolar\Model\WorkType;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Service\Attribute\Required;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -114,34 +111,5 @@ class PublicationCrudController extends AbstractCrudController
     {
         // Typed by hand: the site's own record, online once saved.
         return (new Publication($this->scholars->findMain()))->setManual(true)->approve();
-    }
-
-    #[AdminAction('/{entityId}/approve')]
-    public function approve(Request $request, string $entityId): Response
-    {
-        return $this->decide($request, $entityId, true);
-    }
-
-    #[AdminAction('/{entityId}/reject')]
-    public function reject(Request $request, string $entityId): Response
-    {
-        return $this->decide($request, $entityId, false);
-    }
-
-    private function decide(Request $request, string $entityId, bool $approve): Response
-    {
-        /** @var Publication $publication */
-        $publication = $this->findEntity($entityId);
-        $approve ? $publication->approve() : $publication->reject();
-        $this->unitOfWork->flush();
-        $this->addFlash('success', $this->translator->trans($approve ? 'admin.publication.flash.approved' : 'admin.publication.flash.rejected', ['title' => mb_strimwidth((string) $publication->getTitle(), 0, 80, '…')], 'scholar'));
-
-        // Back where the button was: the dashboard's widget, or the list.
-        $back = (string) $request->headers->get('referer');
-        if ('' !== $back && parse_url($back, \PHP_URL_HOST) === $request->getHost()) {
-            return $this->redirect($back);
-        }
-
-        return $this->redirectToIndex();
     }
 }

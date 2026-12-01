@@ -2,7 +2,6 @@
 
 namespace Base\Scholar\Controller\Admin\Crud\Scholar;
 
-use Base\Admin\Attribute\AdminAction;
 use Base\Admin\Attribute\OpenToAdmins;
 use Base\Admin\Config\Action;
 use Base\Admin\Config\Actions;
@@ -14,10 +13,6 @@ use Base\Field\IntegerField;
 use Base\Field\TextareaField;
 use Base\Field\TextField;
 use Base\Scholar\Entity\Scholar;
-use Base\Scholar\Service\Synchronizer;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Contracts\Service\Attribute\Required;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Who the site is about: the name and the title, the affiliation, the
@@ -29,16 +24,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[OpenToAdmins(actions: ['sync'])]
 class ScholarCrudController extends AbstractCrudController
 {
-    private Synchronizer $synchronizer;
-    private TranslatorInterface $translator;
-
-    #[Required]
-    public function setScholarServices(Synchronizer $synchronizer, TranslatorInterface $translator): void
-    {
-        $this->synchronizer = $synchronizer;
-        $this->translator = $translator;
-    }
-
     public static function getEntityFqcn(): string
     {
         return Scholar::class;
@@ -79,23 +64,5 @@ class ScholarCrudController extends AbstractCrudController
         }
 
         return $actions;
-    }
-
-    /** The scholar's sources read now, as scholar:sync does each week. */
-    #[AdminAction('/{entityId}/sync')]
-    public function sync(string $entityId): Response
-    {
-        /** @var Scholar $scholar */
-        $scholar = $this->findEntity($entityId);
-        $summary = $this->synchronizer->sync($scholar);
-        foreach ($summary->errors as $error) {
-            $this->addFlash('danger', $error);
-        }
-        foreach ($summary->incomplete as $source => $why) {
-            $this->addFlash('warning', $this->translator->trans('admin.sync.incomplete', ['source' => $source, 'why' => mb_strimwidth($why, 0, 160, '…')], 'scholar'));
-        }
-        $this->addFlash('success', $this->translator->trans('admin.sync.done', $summary->toArray(), 'scholar'));
-
-        return $this->redirectToIndex();
     }
 }
